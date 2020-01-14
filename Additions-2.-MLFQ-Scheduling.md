@@ -31,7 +31,7 @@ void monopolize(int password) : 프로세스가 이 시스템콜을 호출하게
 ## 2. MLFQ 디자인
 
 ### 2-1) MLFQ 흐름도
-
+![](https://github.com/qkenr7895/xv6/blob/master/images/1.jpg)
 MLFQ 스케줄링의 기본적인 흐름은 위 그림과 같다. Scheduler가 호출되면 우선 먼저 process table에 MONOPOLY 상태의 큐가 있는지 확인한다. 만약 MONOPOLY상태의 프로세스가 있으면 무한 루프를 통해 프로세스가 종료되거나 스스로 MONOPOLY상태를 포기할 때 까지 CPU를 독점적으로 할당한다.
 
 MONOPOLY상태의 프로세스가 없으면 우선 L0스케줄링을 할지 L1스케줄링을 할지 결정한다. 만약 L0에 RUNNABLE상태의 프로세스가 있으면 L1스케줄링을 하고 없으면 L2 스케줄링을 한다. 
@@ -288,9 +288,9 @@ MONOPOLY상태에서 getlev을 호출할경우 L0큐가 반환되어야 한다. 
 
 ## 4. MLFQ 실행결과
 
-![MLFQ_실행결과_loop가_적을때_](/uploads/c4bd22f6b056b127435610f69fe977b0/MLFQ_실행결과_loop가_적을때_.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/2.png)
 조건1. Loop 횟수가 적을 때의 실행 결과
-![MLFQ실행결과](/uploads/3f00d244165d44091c54c347724b7909/MLFQ실행결과.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/3.png)
 조건2. Loop 횟수가 많을 때의 실행 결과
 
 ### 4-1) TEST1 - Focused Priority
@@ -350,7 +350,7 @@ L1스케줄링의 경우 한번 swtch를 할경우 바로 scheduler의 맨 처�
 monopolize, setpriority 시스템콜을 구현할 때 시스템콜함수에서 int형 변수를 인자로 받아 커널 함수에게 넘겨주면, 커널 함수는 잘못된 값을 뱉어내게 된다. 이와 같은 문제를 해결하기 위해서는 xv6내장 함수인 argint라는 함수를 사용해야 한다.
 
 ## 6. 해결하지 못한 문제
-![실행결과](/uploads/dc0e67c08dd9bf963bf32942c9be1484/실행결과.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/4.png)
 
      if(pid == 0) {
           for(int i = 0; i < 2000; i++) {
