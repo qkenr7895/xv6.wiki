@@ -12,7 +12,7 @@ FCFS Scheduler는 다음과 같은 기능들을 요구한다.
 
 ## 2. FCFS Scheduler 디자인
 ### 2-1) FCFS Scheduling 흐름도
-![FCFS](/uploads/1daced40d885e8f467f98a52f73eeeb8/FCFS.jpg)
+![](https://github.com/qkenr7895/xv6/blob/master/images/FCFS1.jpg)
 스케줄링은 위 그림과 같이 이루어진다. 먼저 스케줄러는 RUNNABLE 상태인 프로세스들 중 가장 먼저 생성된 프로세스를 골라 CPU를 할당한다. CPU를 할당받은 프로세스는 계속해서 CPU를 점유하게 되는데, 만약 kill()과 같은 프로세스를 종료시키는 system call이나 CPU 점유시간이 100ticks가 넘어버리면 Scheduler는 해당 프로세스를 종료시키고 다시 RUNNABLE 프로세스들 중에서 가장 먼저 생성된 프로세스를 골라 CPU를 할당한다.
 
 CPU를 할당받은 프로세스가 실행 도중 sleep system call이나 I/O 등이 일어나 SLEEPING상태로 바뀌면 Scheduler는 비어있는 CPU를 쓰기 위해 RUNNABLE 프로세스들 중에서 가장 먼저 생성된 프로세스를 골라 CPU를 할당한다. 그러다가 잠들어있던(SLEEPING)프로세스가 깨어나게 되면 Scheduler는 이를 감지해 CPU를 점유하던 프로세스를 RUNNABLE상태로 내리고  방금 깨어난 프로세스에게 다시 CPU를 할당한다.
@@ -86,15 +86,15 @@ xv6는 매 timer interrupt마다 wakeup()함수를 호출해 SLEEPING상태인 �
 
 ## 4. FCFS Scheduler 실행 결과
 ### 4-1) TEST1 - without sleep & yield
-[FCFS_TEST1.txt](/uploads/c2d576a51acf4593e383c69e0b37b6c1/FCFS_TEST1.txt)
+[FCFS_TEST1.txt](https://github.com/qkenr7895/xv6/blob/master/images/FCFS_TEST1.txt)
 
 sleep이나 yield를 하지 않았기 때문에 생성된 순서인 5번 프로세스부터 9번 프로세스까지 차례로 실행됨을 볼 수 있다.
 ### 4-2) TEST2 - with yield
-[FCFS_TEST2.txt](/uploads/94fc35405e6f9abbdfb099eed545dec1/FCFS_TEST2.txt)
+[FCFS_TEST2.txt](https://github.com/qkenr7895/xv6/blob/master/images/FCFS_TEST2.txt)
 
 프로세스가 실행을 하다 yield를 하더라도 Scheduler는 pid가 제일 낮은(가장 먼저 생성된) 프로세스를 찾아 스케쥴링을 한다. 따라서 yield에 관계없이 먼저 생성된 순서대로 차례로 실행된다.
 ### 4-3) TEST3 - with sleep
-[FCFS_TEST3.txt](/uploads/79b1ace10419dcd66dafdb2657ed49c0/FCFS_TEST3.txt)
+[FCFS_TEST3.txt](https://github.com/qkenr7895/xv6/blob/master/images/FCFS_TEST3.txt)
 
 기존의 테스트 코드로는 제대로 된 실행결과를 알기 어려웠다. 한 프로세스가 SLEEPING상태일동안 나머지 프로세스가 모두 한번씩 CPU를 점유할 수 있었기 때문이다. 그래서 다음과 같은 출력이 나왔다.
 process1
@@ -107,7 +107,7 @@ process3
 ...
 흡사 RR 스케줄링과 다를게 없어 테스트 코드를 조금 수정했다. Loop횟수를 늘리고 한 loop마다 여러번의 printf()함수를 호출했다. 그렇게하여 제대로된 결과를 얻을 수 있었다. 결과표를 보면 알 수 있듯이 pid가 가장 낮은 process 15가 잠이들면 process 16, 17이 CPU를 점유했다. 그러다가 process 15가 깨어나면 다시 CPU를 선점했다. 결국 가장많이 CPU를 차지했던 process15가 먼저 끝나고 pid가 가장 높은 process 19가 가장 늦게 끝나는 것을 볼 수 있다.
 ### 4-4) TEST4 - infinite loop
-[FCFS_TEST4.txt](/uploads/765abc0314bdbf11c82bdc472da1d49c/FCFS_TEST4.txt)
+[FCFS_TEST4.txt](https://github.com/qkenr7895/xv6/blob/master/images/FCFS_TEST4.txt)
 
 kill()함수를 실행할 때 로그를 출력하지 않아 프로세스가 종료되는 것을 확인할 수는 없지만 모든 자식프로세스가 종료되고 출력되는 ok 를 확인할 수 있었다.
 
