@@ -38,18 +38,18 @@ POSIX pthread를 구현해 xv6에서 LWP를 지원하게 한다. 필요한 함�
 ## 2. LWP 디자인
 ### 2-1) xv6 프로세스의 이해
 xv6는 리눅스와는 조금 다른 방식으로 프로세스를 구현한다. 따라서 LWP를 설계하기 앞서 xv6의 프로세스를 먼저 이해할 필요가 있다. 전통적인 코드 / 데이터 / 가변공간의 힙 / 가변공간의 스택을 가지는 linux와 달리 xv6에서는 stack의 크기가 고정적이다. 그리고 linux에서 스택의 시작 위치가 메모리의 맨 끝인것에 비해 xv6는 data영역 바로 위에 stack이 할당되고 그 위로 heap 공간이 할당된다. 이를 그림으로 보면 더욱 쉽게 이해할 수 있다.
-![리눅스_프로세스_이미지](/uploads/daaf69fed3713f741f2c3c6fcd29d9eb/리눅스_프로세스_이미지.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQ1.png)
 (왼쪽은 리눅스에서의 프로세스 이미지, 오른쪽은 xv6에서의 프로세스 이미지)
 
 이처럼 xv6는 조금 다른 방식으로 프로세스를 구현하고 있기 때문에 이에 맞는 설계가 필요하다.
 
 ### 2-2) LWP의 기본 아이디어
 xv6에서 LWP를 구현할 때 아래 번지에서 차근차근 stack과 heap공간을 쌓아나가는 stacking 방식을 사용했다. thread_create가 호출되면 새로운 스레드의 stack은 할당된 공간의 맨 윗 부분에 쌓아준다. 그리고 sbrk가 호출되어 추가적인 heap공간이 필요하면 마찬가지로 할당된 공간의 맨 윗 부분에 다시 쌓아준다. 만약 한 프로세스에서 자신만의 stack과 heap공간을 가지고 있을 때 thread_create를 통해 새로운 스레드를 생성한다면 새로운 스레드는 호출한 프로세스의 code, data, heap공간을 공유하고 자신만의 stack을 가지게 되는데, 이때의 모습은 아래 그림과 같다.
-![이미지1](/uploads/569ce01bba05cd0442c1341172eb8c5b/이미지1.jpg)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQ2.jpg)
 (왼쪽은 프로세스가 생성된 직후의 모습, 오른쪽은 실행중인 프로세스에서 새로운 스레드를 호출했을 때의 모습)
 
 그리고 스레드가 exit되어 자원을 정리해야 할 때, 해당 스레드의 stack 공간역시 비워주어 사용할 수 있게 한다.  비워진 공간은 다음에 생성될 스레드의 stack을 위해 사용된다. 조금더 구체적으로 설명하자면 stack공간 할당 요청이 들어오면 스레드 exit으로 생긴 빈 공간이 있나 없나를 확인한 다음 만약 있으면 그 공간에 stack을 할당해주고 그렇지 않다면 할당된 공간의 최상단에 stack을 쌓아준다.
-![채우는_방식](/uploads/4a2776e4d68ac5128c3346670a66971f/채우는_방식.jpg)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQ3.jpg)
 (빈공간이 있으면 그곳에 stack을 할당해주고 없으면 최상단에 stack을 쌓는다)
 
 스레드가 exit될 때 stack 공간을 비워주고 다음 스레드에게 이 공간을 할당해주는 것이 어찌보면 크게 중요하지 않고 구현을 어렵게 하는 것처럼 보이지만, 만약 stack을 비워진 공간을 고려하지 않고 최상단에 계속 쌓게 되면 kernel영역을 침범하는 경우가 생기기 때문에 꼭 필요한 구현이다.  
@@ -280,13 +280,13 @@ exit역시 exec과 비슷하게 현재 스레드를 제외한 나머지 스레�
 
 ## 4. LWP 실행결과
 ### 4-1) thread_test
-![결과_1](/uploads/d8194662041576aa9409b9ffead51bfe/결과_1.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQR1.png)
 ### 4-2) thread_exec
-![결과2](/uploads/12c2e12168920f5d0dba32fb112ee8d0/결과2.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQR2.png)
 ### 4-3) thread_exit
-![결과3](/uploads/c2b5b3880552ee89005244a42b5004af/결과3.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQR3.png)
 ### 4-4) thread_kill
-![결과4](/uploads/9849cdd0485d6ef9986c7b34d3812d12/결과4.png)
+![](https://github.com/qkenr7895/xv6/blob/master/images/MLFQR4.png)
 
 
 ## 5. LWP 문제 해결 과정
