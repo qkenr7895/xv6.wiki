@@ -32,7 +32,6 @@ void monopolize(int password) : 프로세스가 이 시스템콜을 호출하게
 
 ### 2-1) MLFQ 흐름도
 
-![MLFQ](/uploads/6eb397393e107f33fb3f7249fde961e1/MLFQ.jpg)
 MLFQ 스케줄링의 기본적인 흐름은 위 그림과 같다. Scheduler가 호출되면 우선 먼저 process table에 MONOPOLY 상태의 큐가 있는지 확인한다. 만약 MONOPOLY상태의 프로세스가 있으면 무한 루프를 통해 프로세스가 종료되거나 스스로 MONOPOLY상태를 포기할 때 까지 CPU를 독점적으로 할당한다.
 
 MONOPOLY상태의 프로세스가 없으면 우선 L0스케줄링을 할지 L1스케줄링을 할지 결정한다. 만약 L0에 RUNNABLE상태의 프로세스가 있으면 L1스케줄링을 하고 없으면 L2 스케줄링을 한다. 
